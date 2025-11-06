@@ -1,0 +1,13 @@
+llm:
+  provider: OPENAI
+  http_client:
+    api_url: https://api.openai.com/v1
+    timeout: 120
+vcs:
+  provider: GITLAB
+  pipeline:
+    project_id: "1"
+    merge_request_id: "2"
+  http_client:
+    api_url: https://gitlab.com
+    timeout: 100

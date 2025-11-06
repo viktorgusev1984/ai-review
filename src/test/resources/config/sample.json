@@ -1,0 +1,15 @@
+{
+  "llm": {
+    "provider": "CLAUDE",
+    "http_client": {
+      "api_url": "https://api.anthropic.com",
+      "timeout": 90
+    }
+  },
+  "vcs": {
+    "provider": "GITHUB",
+    "pipeline": {
+      "repository": "example/repo"
+    }
+  }
+}

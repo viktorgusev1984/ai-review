@@ -1,11 +1,11 @@
-ARG PYTHON_VERSION=3.12-slim-bullseye
-FROM python:${PYTHON_VERSION}
-
+FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
+COPY pom.xml ./
+COPY src ./src
+RUN mvn --batch-mode -DskipTests package
 
-RUN apt-get update && \
-    apt-get install -y bash ca-certificates curl git libexpat1 openssh-client && \
-    rm -rf /var/lib/apt/lists/*
-
-ARG AI_REVIEW_VERSION
-RUN pip install --no-cache-dir xai-review==${AI_REVIEW_VERSION}
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/ai-review-1.0.0-SNAPSHOT.jar /app/ai-review.jar
+ENTRYPOINT ["java", "-jar", "/app/ai-review.jar"]
+CMD ["run"]
